@@ -24,8 +24,8 @@ jobs:
       - name: Build Debug APK
         run: |
           chmod +x ./gradlew
-          ./gradlew assembleDebug --console=plain || true
-          ./gradlew assembleDebug --stacktrace
+          ./gradlew assembleDebug --console=plain --warning-mode=none | grep -E "error:|e: |FAILURE:|Task :app:.* FAILED|Could not |Unresolved reference" -A 3 -B 1 || true
+          ./gradlew assembleDebug --console=plain --warning-mode=none
 
       - name: Upload AALXBROWSER APK
         uses: actions/upload-artifact@v4
