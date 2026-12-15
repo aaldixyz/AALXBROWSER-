@@ -23,16 +23,11 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          if [ -f "./gradlew" ]; then
-            chmod +x ./gradlew
-            ./gradlew assembleDebug
-          else
-            gradle assembleDebug
-          fi
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --stacktrace
 
       - name: Upload AALXBROWSER APK
         uses: actions/upload-artifact@v4
         with:
           name: AALXBROWSER-debug-apk
           path: app/build/outputs/apk/debug/*.apk
-          
