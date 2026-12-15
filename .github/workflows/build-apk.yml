@@ -18,14 +18,10 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-
       - name: Build Debug APK
         run: |
           chmod +x ./gradlew
-          ./gradlew assembleDebug --console=plain --warning-mode=none | grep -E "error:|e: |FAILURE:|Task :app:.* FAILED|Could not |Unresolved reference" -A 3 -B 1 || true
-          ./gradlew assembleDebug --console=plain --warning-mode=none
+          ./gradlew assembleDebug --no-configuration-cache --rerun-tasks
 
       - name: Upload AALXBROWSER APK
         uses: actions/upload-artifact@v4
